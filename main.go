@@ -5,7 +5,57 @@ import (
 	"slices"
 )
 
+type bio struct {
+	name      string
+	photo     string
+	email     string
+	age       int
+	phone     int
+	isMarried bool
+	education edu
+}
+
+type edu struct {
+	school string
+	major  string
+}
+
 func main() {
+
+	edu1 := edu{
+		school: "universitas",
+		major:  "engineering",
+	}
+
+	person1 := bio{
+		name:      "jason",
+		photo:     "jason.jpg",
+		email:     "jason@mail.com",
+		age:       20,
+		phone:     81280809090,
+		isMarried: false,
+		education: edu1,
+	}
+
+	fmt.Println(person1)
+
+	edu2 := edu{
+		school: "universitas",
+		major:  "pertanian",
+	}
+
+	person2 := bio{
+		name:      "felix",
+		photo:     "felix.jpg",
+		email:     "felix@mail.com",
+		age:       28,
+		phone:     81290908080,
+		isMarried: true,
+		education: edu2,
+	}
+
+	fmt.Println(person2)
+
 	// var r float32 = 4.0
 	// luas, keliling := hasil(r)
 	// fmt.Printf("Lingkaran dengan jari-jari %.2f: Luasnya %.2f dan Kelilingnya %.2f", r, luas, keliling)
@@ -44,7 +94,9 @@ func main() {
 	// 	fmt.Println("0. Keluar")
 	// 	fmt.Println("Masukkan input (0/1): ")
 	// }
+}
 
+func insertNum() {
 	scores := []int{50, 75, 66, 20, 32, 90}
 	idx := slices.Index(scores, 66)
 	before66 := scores[:idx+1]
@@ -58,7 +110,6 @@ func main() {
 	for i := 0; i < len(ans); i++ {
 		fmt.Println(ans[i])
 	}
-
 }
 
 func luas(r float32) (out float32) {
