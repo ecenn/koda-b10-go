@@ -13,16 +13,38 @@ func main() {
 	// fmt.Printf("Lingkaran dengan jari-jari %.2f: Luasnya %.2f dan Kelilingnya %.2f", r, luas, keliling)
 
 	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Print("Masukkan input (angka): ")
+	fmt.Println("Pilih program:")
+	fmt.Println("1. Luas & Keliling Lingkaran")
+	fmt.Println("2. Segitiga")
+	fmt.Println("0. Keluar")
+	fmt.Println("Masukkan input (1/2/0): ")
 	for scanner.Scan() {
-		input := scanner.Text()
-		num, err := strconv.Atoi(input)
-		if err != nil {
-			fmt.Println(err)
-			break
+		program := scanner.Text()
+		switch program {
+		case "0":
+			fmt.Println("Program: Luas & Keliling Lingkaran")
+		case "1":
+			fmt.Println("PROGRAM: SEGITIGA")
+			fmt.Print("Masukkan input (angka): ")
+			for scanner.Scan() {
+				input := scanner.Text()
+				num, err := strconv.Atoi(input)
+				if err != nil {
+					fmt.Println(err)
+					break
+				}
+				triangle(num)
+			}
+		case "2":
+			fmt.Print("")
+		default:
+			fmt.Println("INVALID INPUT: Input diluar pilihan yang diberikan.")
 		}
-		triangle(num)
-		fmt.Print("Masukkan input (angka): ")
+		fmt.Println("Pilih program:")
+		fmt.Println("1. Luas & Keliling Lingkaran")
+		fmt.Println("2. Segitiga")
+		fmt.Println("0. Keluar")
+		fmt.Println("Masukkan input (0/1): ")
 	}
 }
 
