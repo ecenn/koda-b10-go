@@ -5,7 +5,8 @@ import (
 )
 
 func main() {
-	var r, luas, keliling = hasil(4.0)
+	var r float32 = 4.0
+	var luas, keliling = hasil(r)
 	fmt.Printf("Lingkaran dengan jari-jari %.2f: Luasnya %.2f dan Kelilingnya %.2f", r, luas, keliling)
 }
 
@@ -19,9 +20,8 @@ func keliling(r float32) (out float32) {
 	return out
 }
 
-func hasil(r float32) (outR, outL, outK float32) {
-	outR = r
+func hasil(r float32) (outL, outK float32) {
 	outL = luas(r)
 	outK = keliling(r)
-	return outR, outL, outK
+	return outL, outK
 }
