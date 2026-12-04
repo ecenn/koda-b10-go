@@ -1,11 +1,8 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
 	"slices"
-	"strconv"
 )
 
 type bio struct {
@@ -24,7 +21,6 @@ type edu struct {
 }
 
 func main() {
-
 	// edu1 := edu{
 	// 	school: "universitas",
 	// 	major:  "engineering",
@@ -59,89 +55,101 @@ func main() {
 
 	// fmt.Println(person2)
 
-	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Println("\n-- MINI PROGRAM (GO) --")
-	fmt.Println("\nPilih program:")
-	fmt.Println("1. Luas & Keliling Lingkaran")
-	fmt.Println("2. Segitiga")
-	fmt.Println("3. Sisip Angka Setelah 66")
-	fmt.Println("4. Biodata")
-	fmt.Println("0. Keluar")
-	fmt.Print("Masukkan input (1/2/3/4/0): ")
+	// 	scanner := bufio.NewScanner(os.Stdin)
+	// 	fmt.Println("\n-- MINI PROGRAM (GO) --")
+	// 	fmt.Println("\nPilih program:")
+	// 	fmt.Println("1. Luas & Keliling Lingkaran")
+	// 	fmt.Println("2. Segitiga")
+	// 	fmt.Println("3. Sisip Angka Setelah 66")
+	// 	fmt.Println("4. Biodata")
+	// 	fmt.Println("0. Keluar")
+	// 	fmt.Print("Masukkan input (1/2/3/4/0): ")
 
-Program:
-	for scanner.Scan() {
-		switch scanner.Text() {
-		case "0":
-			fmt.Println("\n-- Sampai Jumpa Lagi --")
-			break Program
-		// case "1":
-		// 	fmt.Println("\n-- PROGRAM: LUAS & KELILING LINKARAN --")
-		// 	fmt.Print("Masukkan jari-jari lingkaran (angka): ")
-		// Circle:
-		// 	for scanner.Scan() {
-		// 		input := scanner.Text()
-		// 		c, err := strconv.ParseFloat(input, 64)
-		// 		if err != nil || c == 0 {
-		// 			fmt.Println("INVALID INPUT: Input bukan angka atau bernilai 0.")
-		// 			break Circle
-		// 		}
-		// 		lingkaran(c)
-		// 		break Circle
-		// 	}
-		case "2":
-			fmt.Println("\n-- PROGRAM: SEGITIGA --")
-			fmt.Print("Masukkan input (angka): ")
-		Triangle:
-			for scanner.Scan() {
-				input := scanner.Text()
-				t, err := strconv.Atoi(input)
-				if err != nil {
-					fmt.Println(err)
-					break Triangle
-				}
-				segitiga(t)
-				break Triangle
-			}
-		case "3":
-			fmt.Println("\n-- PROGRAM: SISIPKAN ANGKA SETELAH 66 --")
-			fmt.Print("Masukkan input (angka): ")
-		Insert:
-			for scanner.Scan() {
-				input := scanner.Text()
-				n, err := strconv.Atoi(input)
-				if err != nil {
-					fmt.Println(`\n{n}`)
-					break Insert
-				}
-				sisipAngka(n)
-				break Insert
-			}
-		// case "4":
-		// 	fmt.Println("\n-- PROGRAM: BIODATA --")
-		// Biodata:
-		// 	for scanner.Scan() {
-		// 		input := scanner.Text()
-		// 		n, err := strconv.Atoi(input)
-		// 		if err != nil {
-		// 			fmt.Println(n)
-		// 			break Biodata
-		// 		}
-		// 		sisipAngka()
-		// 		break Biodata
-		// 	}
-		default:
-			fmt.Println("INVALID INPUT: Input diluar pilihan yang diberikan.")
+	// Program:
+	// 	for scanner.Scan() {
+	// 		switch scanner.Text() {
+	// 		case "0":
+	// 			fmt.Println("\n-- Sampai Jumpa Lagi --")
+	// 			break Program
+	// 		// case "1":
+	// 		// 	fmt.Println("\n-- PROGRAM: LUAS & KELILING LINKARAN --")
+	// 		// 	fmt.Print("Masukkan jari-jari lingkaran (angka): ")
+	// 		// Circle:
+	// 		// 	for scanner.Scan() {
+	// 		// 		input := scanner.Text()
+	// 		// 		c, err := strconv.ParseFloat(input, 64)
+	// 		// 		if err != nil || c == 0 {
+	// 		// 			fmt.Println("INVALID INPUT: Input bukan angka atau bernilai 0.")
+	// 		// 			break Circle
+	// 		// 		}
+	// 		// 		lingkaran(c)
+	// 		// 		break Circle
+	// 		// 	}
+	// 		case "2":
+	// 			fmt.Println("\n-- PROGRAM: SEGITIGA --")
+	// 			fmt.Print("Masukkan input (angka): ")
+	// 		Triangle:
+	// 			for scanner.Scan() {
+	// 				input := scanner.Text()
+	// 				t, err := strconv.Atoi(input)
+	// 				if err != nil {
+	// 					fmt.Println(err)
+	// 					break Triangle
+	// 				}
+	// 				segitiga(t)
+	// 				break Triangle
+	// 			}
+	// 		case "3":
+	// 			fmt.Println("\n-- PROGRAM: SISIPKAN ANGKA SETELAH 66 --")
+	// 			fmt.Print("Masukkan input (angka): ")
+	// 		Insert:
+	// 			for scanner.Scan() {
+	// 				input := scanner.Text()
+	// 				n, err := strconv.Atoi(input)
+	// 				if err != nil {
+	// 					fmt.Println(`\n{n}`)
+	// 					break Insert
+	// 				}
+	// 				sisipAngka(n)
+	// 				break Insert
+	// 			}
+	// 		// case "4":
+	// 		// 	fmt.Println("\n-- PROGRAM: BIODATA --")
+	// 		// Biodata:
+	// 		// 	for scanner.Scan() {
+	// 		// 		input := scanner.Text()
+	// 		// 		n, err := strconv.Atoi(input)
+	// 		// 		if err != nil {
+	// 		// 			fmt.Println(n)
+	// 		// 			break Biodata
+	// 		// 		}
+	// 		// 		sisipAngka()
+	// 		// 		break Biodata
+	// 		// 	}
+	// 		default:
+	// 			fmt.Println("INVALID INPUT: Input diluar pilihan yang diberikan.")
+	// 		}
+	// 		fmt.Println("\n-- MINI PROGRAM (GO) --")
+	// 		fmt.Println("\nPilih program:")
+	// 		fmt.Println("1. Luas & Keliling Lingkaran")
+	// 		fmt.Println("2. Segitiga")
+	// 		fmt.Println("3. Sisip Angka Setelah 66")
+	// 		fmt.Println("4. Biodata")
+	// 		fmt.Println("0. Keluar")
+	// 		fmt.Print("Masukkan input (1/2/3/4/0): ")
+	// 	}
+	users := []string{"John", "Jason", "Jane"}
+	searchPerson(users, "John")
+}
+
+func searchPerson(users []string, name string) {
+	var filtered = []string{}
+	for _, u := range users {
+		if u == name {
+			filtered = append(filtered, u)
 		}
-		fmt.Println("\n-- MINI PROGRAM (GO) --")
-		fmt.Println("\nPilih program:")
-		fmt.Println("1. Luas & Keliling Lingkaran")
-		fmt.Println("2. Segitiga")
-		fmt.Println("3. Sisip Angka Setelah 66")
-		fmt.Println("4. Biodata")
-		fmt.Println("0. Keluar")
-		fmt.Print("Masukkan input (1/2/3/4/0): ")
 	}
+	fmt.Println(filtered)
 }
 
 func sisipAngka(num int) {
