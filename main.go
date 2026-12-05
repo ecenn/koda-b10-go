@@ -34,8 +34,7 @@ Program:
 			fmt.Println("\n-- Sampai Jumpa Lagi --")
 			break Program
 		case "1":
-			// bug: function circle.Circle not working
-			fmt.Println("\n-- PROGRAM: LUAS & KELILING LINKARAN --")
+			fmt.Println("\n-- PROGRAM: LUAS & KELILING LINGKARAN --")
 			fmt.Print("Masukkan jari-jari lingkaran (angka): ")
 		LabelCircle:
 			for scanner.Scan() {
@@ -45,7 +44,9 @@ Program:
 					fmt.Println("INVALID INPUT: Input bukan angka atau bernilai 0.")
 					break LabelCircle
 				}
-				circle.Circle(c)
+				area, circumference := circle.Circle(c)
+				fmt.Printf("Luas: %.2f\n", area)
+				fmt.Printf("Keliling: %.2f\n", circumference)
 				break LabelCircle
 			}
 		case "2":
