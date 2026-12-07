@@ -1,105 +1,105 @@
 package main
 
 import (
-	"bufio"
 	"fmt"
-	"os"
-	"strconv"
 
-	"github.com/ecenn/koda-b10-go/internal/bio"
-	"github.com/ecenn/koda-b10-go/internal/circle"
-	"github.com/ecenn/koda-b10-go/internal/insert"
-	"github.com/ecenn/koda-b10-go/internal/search"
-	"github.com/ecenn/koda-b10-go/internal/triangle"
+	"github.com/ecenn/koda-b10-go/internal/orf"
 )
 
 func main() {
-	users := []string{"John", "Jason", "Jane"}
+	// 	users := []string{"John", "Jason", "Jane"}
 
-	scanner := bufio.NewScanner(os.Stdin)
-	fmt.Println("\n-- MINI PROGRAM (GO) --")
-	fmt.Println("\nPilih program:")
-	fmt.Println("1. Luas & Keliling Lingkaran")
-	fmt.Println("2. Segitiga")
-	fmt.Println("3. Sisip Angka Setelah 66")
-	fmt.Println("4. Print Biodata")
-	fmt.Println("5. Cari Orang")
-	fmt.Println("0. Keluar")
-	fmt.Print("Masukkan input (1/2/3/4/5/0): ")
+	// 	scanner := bufio.NewScanner(os.Stdin)
+	// 	fmt.Println("\n-- MINI PROGRAM (GO) --")
+	// 	fmt.Println("\nPilih program:")
+	// 	fmt.Println("1. Luas & Keliling Lingkaran")
+	// 	fmt.Println("2. Segitiga")
+	// 	fmt.Println("3. Sisip Angka Setelah 66")
+	// 	fmt.Println("4. Print Biodata")
+	// 	fmt.Println("5. Cari Orang")
+	// 	fmt.Println("0. Keluar")
+	// 	fmt.Print("Masukkan input (1/2/3/4/5/0): ")
 
-Program:
-	for scanner.Scan() {
-		switch scanner.Text() {
-		case "0":
-			fmt.Println("\n-- Sampai Jumpa Lagi --")
-			break Program
-		case "1":
-			fmt.Println("\n-- PROGRAM: LUAS & KELILING LINGKARAN --")
-			fmt.Print("Masukkan jari-jari lingkaran (angka): ")
-		LabelCircle:
-			for scanner.Scan() {
-				input := scanner.Text()
-				c, err := strconv.ParseFloat(input, 64)
-				if err != nil || c == 0 {
-					fmt.Println("INVALID INPUT: Input bukan angka atau bernilai 0.")
-					break LabelCircle
-				}
-				area, circumference := circle.Circle(c)
-				fmt.Printf("Luas: %.2f\n", area)
-				fmt.Printf("Keliling: %.2f\n", circumference)
-				break LabelCircle
-			}
-		case "2":
-			fmt.Println("\n-- PROGRAM: SEGITIGA --")
-			fmt.Print("Masukkan input (angka): ")
-		LabelTriangle:
-			for scanner.Scan() {
-				input := scanner.Text()
-				t, err := strconv.Atoi(input)
-				if err != nil {
-					fmt.Println(err)
-					break LabelTriangle
-				}
-				triangle.Triangle(t)
-				break LabelTriangle
-			}
-		case "3":
-			fmt.Println("\n-- PROGRAM: SISIPKAN ANGKA SETELAH 66 --")
-			fmt.Print("Masukkan input (angka): ")
-		LabelInsert:
-			for scanner.Scan() {
-				input := scanner.Text()
-				n, err := strconv.Atoi(input)
-				if err != nil {
-					fmt.Println(`\n{n}`)
-					break LabelInsert
-				}
-				insert.InsertNum(n)
-				break LabelInsert
-			}
-		case "4":
-			fmt.Println("\n-- PROGRAM: PRINT BIODATA --")
-			bio.Bio()
-		case "5":
-			fmt.Println("\n-- PROGRAM: CARI ORANG --")
-			fmt.Print("Masukkan nama: ")
-		LabelSearch:
-			for scanner.Scan() {
-				input := scanner.Text()
-				search.SearchPerson(users, input)
-				break LabelSearch
-			}
-		default:
-			fmt.Println("INVALID INPUT: Input diluar pilihan yang diberikan.")
-		}
-		fmt.Println("\n-- MINI PROGRAM (GO) --")
-		fmt.Println("\nPilih program:")
-		fmt.Println("1. Luas & Keliling Lingkaran")
-		fmt.Println("2. Segitiga")
-		fmt.Println("3. Sisip Angka Setelah 66")
-		fmt.Println("4. Print Biodata")
-		fmt.Println("5. Cari Orang")
-		fmt.Println("0. Keluar")
-		fmt.Print("Masukkan input (1/2/3/4/5/0): ")
-	}
+	// Program:
+	// 	for scanner.Scan() {
+	// 		switch scanner.Text() {
+	// 		case "0":
+	// 			fmt.Println("\n-- Sampai Jumpa Lagi --")
+	// 			break Program
+	// 		case "1":
+	// 			fmt.Println("\n-- PROGRAM: LUAS & KELILING LINGKARAN --")
+	// 			fmt.Print("Masukkan jari-jari lingkaran (angka): ")
+	// 		LabelCircle:
+	// 			for scanner.Scan() {
+	// 				input := scanner.Text()
+	// 				c, err := strconv.ParseFloat(input, 64)
+	// 				if err != nil || c == 0 {
+	// 					fmt.Println("INVALID INPUT: Input bukan angka atau bernilai 0.")
+	// 					break LabelCircle
+	// 				}
+	// 				area, circumference := circle.Circle(c)
+	// 				fmt.Printf("Luas: %.2f\n", area)
+	// 				fmt.Printf("Keliling: %.2f\n", circumference)
+	// 				break LabelCircle
+	// 			}
+	// 		case "2":
+	// 			fmt.Println("\n-- PROGRAM: SEGITIGA --")
+	// 			fmt.Print("Masukkan input (angka): ")
+	// 		LabelTriangle:
+	// 			for scanner.Scan() {
+	// 				input := scanner.Text()
+	// 				t, err := strconv.Atoi(input)
+	// 				if err != nil {
+	// 					fmt.Println(err)
+	// 					break LabelTriangle
+	// 				}
+	// 				triangle.Triangle(t)
+	// 				break LabelTriangle
+	// 			}
+	// 		case "3":
+	// 			fmt.Println("\n-- PROGRAM: SISIPKAN ANGKA SETELAH 66 --")
+	// 			fmt.Print("Masukkan input (angka): ")
+	// 		LabelInsert:
+	// 			for scanner.Scan() {
+	// 				input := scanner.Text()
+	// 				n, err := strconv.Atoi(input)
+	// 				if err != nil {
+	// 					fmt.Println(`\n{n}`)
+	// 					break LabelInsert
+	// 				}
+	// 				insert.InsertNum(n)
+	// 				break LabelInsert
+	// 			}
+	// 		case "4":
+	// 			fmt.Println("\n-- PROGRAM: PRINT BIODATA --")
+	// 			bio.Bio()
+	// 		case "5":
+	// 			fmt.Println("\n-- PROGRAM: CARI ORANG --")
+	// 			fmt.Print("Masukkan nama: ")
+	// 		LabelSearch:
+	// 			for scanner.Scan() {
+	// 				input := scanner.Text()
+	// 				search.SearchPerson(users, input)
+	// 				break LabelSearch
+	// 			}
+	// 		default:
+	// 			fmt.Println("INVALID INPUT: Input diluar pilihan yang diberikan.")
+	// 		}
+	// 		fmt.Println("\n-- MINI PROGRAM (GO) --")
+	// 		fmt.Println("\nPilih program:")
+	// 		fmt.Println("1. Luas & Keliling Lingkaran")
+	// 		fmt.Println("2. Segitiga")
+	// 		fmt.Println("3. Sisip Angka Setelah 66")
+	// 		fmt.Println("4. Print Biodata")
+	// 		fmt.Println("5. Cari Orang")
+	// 		fmt.Println("0. Keluar")
+	// 		fmt.Print("Masukkan input (1/2/3/4/5/0): ")
+	// 	}
+
+	test_valid := orf.Extract("test.txt")
+	fmt.Print(test_valid)
+	test_error := orf.Extract("test.jpg")
+	fmt.Print(test_error)
+	test_panic := orf.Extract("internal")
+	fmt.Print(test_panic)
 }
