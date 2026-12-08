@@ -1,6 +1,6 @@
 package main
 
-import routine "github.com/ecenn/koda-b10-go/internal/mini9_routine"
+import messages "github.com/ecenn/koda-b10-go/internal/mini10_messages"
 
 func main() {
 	// 	users := []string{"John", "Jason", "Jane"}
@@ -113,5 +113,8 @@ func main() {
 	// jason.ChangeName("Felix")
 	// jason.Greet()
 
-	routine.MorningRoutines()
+	// routine.MorningRoutines()
+
+	messages.MessageContainer()
+
 }
