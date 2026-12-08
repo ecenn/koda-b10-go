@@ -1,5 +1,7 @@
 package main
 
+import routine "github.com/ecenn/koda-b10-go/internal/mini9_routine"
+
 func main() {
 	// 	users := []string{"John", "Jason", "Jane"}
 
@@ -111,4 +113,5 @@ func main() {
 	// jason.ChangeName("Felix")
 	// jason.Greet()
 
+	routine.MorningRoutines()
 }
