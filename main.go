@@ -1,6 +1,10 @@
 package main
 
-import "github.com/ecenn/koda-b10-go/internal/method"
+import (
+	"fmt"
+
+	"github.com/ecenn/koda-b10-go/internal/orf"
+)
 
 func main() {
 	// 	users := []string{"John", "Jason", "Jane"}
@@ -92,11 +96,15 @@ func main() {
 	// 		fmt.Print("Masukkan input (1/2/3/4/5/0): ")
 	// 	}
 
-	// test_valid := orf.Extract("test.txt")
-	// fmt.Print(test_valid)
-	// test_error := orf.Extract("test.jpg")
+	test_valid := orf.Extract("test.txt")
+	fmt.Print(test_valid)
+
+	// test_error :=
+	orf.Extract("test.jpg")
 	// fmt.Print(test_error)
-	// test_panic := orf.Extract("internal")
+
+	// test_panic :=
+	orf.Extract("internal")
 	// fmt.Print(test_panic)
 
 	// agakLaen := method.NewMovie("Agak Laen", []string{"Parodi", "Dagelan", "Komedi", "Horror"}, 119)
@@ -104,8 +112,8 @@ func main() {
 	// agakLaen.UpdateDuration(120)
 	// agakLaen.ShowMovie()
 
-	jason := method.NewPerson("Jason", "Depok", 81280809090)
-	jason.Greet()
-	jason.ChangeName("Felix")
-	jason.Greet()
+	// jason := method.NewPerson("Jason", "Depok", 81280809090)
+	// jason.Greet()
+	// jason.ChangeName("Felix")
+	// jason.Greet()
 }
