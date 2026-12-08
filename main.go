@@ -92,6 +92,7 @@ func main() {
 	// 		fmt.Print("Masukkan input (1/2/3/4/5/0): ")
 	// 	}
 
+	// MINITASK 6
 	// test_valid := orf.Extract("test.txt")
 	// fmt.Print(test_valid)
 
@@ -103,16 +104,19 @@ func main() {
 	// fmt.Print(test_panic)
 	// orf.Extract("internal")
 
+	// EXAMPLE METHOD
 	// agakLaen := method.NewMovie("Agak Laen", []string{"Parodi", "Dagelan", "Komedi", "Horror"}, 119)
 	// agakLaen.ShowMovie()
 	// agakLaen.UpdateDuration(120)
 	// agakLaen.ShowMovie()
 
+	// MINITASK 7
 	// jason := method.NewPerson("Jason", "Depok", 81280809090)
 	// jason.Greet()
 	// jason.ChangeName("Felix")
 	// jason.Greet()
 
+	// MINITASK 8
 	var bca = checkout.BankPayment{Name: "BCA"}
 	var gopay = checkout.OnlinePayment{Name: "Gopay"}
 	var prices = []int{100000, 75000, 50000}
@@ -122,8 +126,10 @@ func main() {
 	bca.FakePay(fake)
 	gopay.FakePay(fake)
 
+	// MINITASK 9
 	// routine.MorningRoutines()
 
+	// MINITASK 10
 	// messages.MessageContainer()
 
 }
