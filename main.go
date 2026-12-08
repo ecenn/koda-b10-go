@@ -1,6 +1,6 @@
 package main
 
-import messages "github.com/ecenn/koda-b10-go/internal/mini10_messages"
+import checkout "github.com/ecenn/koda-b10-go/internal/mini8_checkout"
 
 func main() {
 	// 	users := []string{"John", "Jason", "Jane"}
@@ -113,8 +113,17 @@ func main() {
 	// jason.ChangeName("Felix")
 	// jason.Greet()
 
+	var bca = checkout.BankPayment{Name: "BCA"}
+	var gopay = checkout.OnlinePayment{Name: "Gopay"}
+	var prices = []int{100000, 75000, 50000}
+	bca.Checkout(prices)
+	gopay.Checkout(prices)
+	var fake = []int{}
+	bca.FakePay(fake)
+	gopay.FakePay(fake)
+
 	// routine.MorningRoutines()
 
-	messages.MessageContainer()
+	// messages.MessageContainer()
 
 }
