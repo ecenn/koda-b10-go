@@ -27,9 +27,9 @@ func MessageContainer() {
 	}
 }
 
-func MessageSender(cin chan<- Message) {
-	defer close(cin)
+func MessageSender(ch chan<- Message) {
+	defer close(ch)
 	for _, message := range messages {
-		cin <- message
+		ch <- message
 	}
 }
