@@ -120,11 +120,12 @@ func main() {
 	var bca = checkout.BankPayment{Name: "BCA"}
 	var gopay = checkout.OnlinePayment{Name: "Gopay"}
 	var prices = []int{100000, 75000, 50000}
-	bca.Checkout(prices)
-	gopay.Checkout(prices)
-	var fake = []int{}
-	bca.FakePay(fake)
-	gopay.FakePay(fake)
+	var fake = []int{0, 0, 0}
+
+	checkout.Checkout(bca, prices)
+	checkout.Checkout(bca, fake)
+	checkout.Checkout(gopay, prices)
+	checkout.Checkout(gopay, fake)
 
 	// MINITASK 9
 	// routine.MorningRoutines()
